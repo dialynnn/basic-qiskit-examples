@@ -1,12 +1,10 @@
-import numpy as np
 from qiskit import QuantumCircuit, transpile
 from qiskit_aer import AerSimulator
-from qiskit.circuit.library import MCXGate
 
 """
     Using https://arxiv.org/pdf/1907.09415 as a reference, the Deutsch-Jozsa circuit 
     is defined by an n-qubit system, which each qubits were initialized by a Hadamard
-    gate, before passing through a phase oracle, and applying hadamard once more on 
+    gate, before passing through a phase-oracle, and applying hadamard once more on 
     each qubit before being measured.
 """
 
@@ -27,16 +25,12 @@ def build_deutsch_jozsa(n, oracle_type) -> QuantumCircuit:
         qc = QuantumCircuit(n, n)
         for i in range(n):
             qc.h(i)
-    else:
-        raise Exception("n is not a valid input!")
-
+            
     # Oracle(s)
     if oracle_type == "constant":
         constant_zero_oracle(qc)
     elif oracle_type == "balanced":
         balanced_oracle(qc, [0, 1, 2])  # w/ bitmask
-    else:
-        raise ValueError("Unknown oracle")
 
     # Final hadamard and measure
     for i in range(n):
